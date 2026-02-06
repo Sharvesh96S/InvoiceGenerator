@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bike-invoice</title>
+    <link rel="stylesheet" href="./B-Bike.css">
+    <link rel="icon" href="../img/Super_bike-removebg-preview.png">
+
+</head>
+<body>
+        <!-- Navbar -->
+    <nav>
+        <div class="logo">
+            <img src="../img/Logo.png" alt="">
+        </div>
+    </nav>
+
+     <div class="container">
+
+        <!-- STEP 1 : SELECT BRAND -->
+        <section id="brandSection">
+            <h1><i class="fas fa-motorcycle"></i> Select Bike Company</h1>
+            <p class="subtitle">Choose the brand you want to generate invoice for</p>
+
+            <div class="selection-cards">
+                <div class="card" onclick="selectBrand('Honda')">
+                    <img src="../img/Honda_logo.png">
+                    <h2>Honda</h2>
+                </div>
+                <div class="card" onclick="selectBrand('Yamaha')">
+                    <img src="../img/Yamaha_logo-removebg-preview.png">
+                    <h2>Yamaha</h2>
+                </div>
+                <div class="card" onclick="selectBrand('Royal Enfield')">
+                    <img src="../img/RE_logo-removebg-preview.png">
+                    <h2>Royal Enfield</h2>
+                </div>
+                <div class="card" onclick="selectBrand('KTM')">
+                    <img src="../img/KTM_logo.png">
+                    <h2>KTM</h2>
+                </div>
+                <div class="card" onclick="selectBrand('TVS')">
+                    <img src="../img/TVS_logo.png">
+                    <h2>TVS</h2>
+                </div>
+                <div class="card" onclick="selectBrand('Suzuki')">
+                    <img src="../img/Suzuki-Logos.png">
+                    <h2>Suzuki</h2>
+                </div>
+            </div>
+
+            <button onclick="goToItems()" class="continue-btn">Continue</button>  
+        </section>
+
+
+
+        <!-- Item Selection -->
+         <section id="itemsSection" style="display: none;">
+            <h1 id="selectedBrandTitle"><i class="fas fa-tag"></i> Brand: </h1>
+            <p class="subtitle">Search and add bike accessories</p>
+
+            <!-- SEARCH -->
+            <div class="search-box">
+                <input type="text" id="searchItem" placeholder="Search Item (Brake Cable, Engine Oil...)">
+                <div id="suggestions"></div>
+            </div>
+
+            <!-- USER QTY INPUT -->
+            <div class="item-box" id="itemFormBox" style="display: none;">
+                <input type="text" id="selectedItemName" readonly>
+                <input type="number" id="selectedItemPrice" readonly>
+                <input type="number" id="selectedItemQty" placeholder="Enter Qty" min="1" onkeydown="qtyEnter(event)">
+                <button class="add-btn" onclick="addSelectedItem()">
+                    <i class="fas fa-plus"></i> Add
+                </button>
+            </div>
+
+             <!-- TABLE -->
+            <div class="table-box">
+            <table>
+                    <thead>
+                        <tr>
+                            <th>S.No</th>
+                            <th>Item Name</th>
+                            <th>Price</th>
+                            <th>Qty</th>
+                            <th>Total</th>
+                            <th>Remove</th>
+                        </tr>
+                    </thead>
+                <tbody id="tableBody"></tbody>
+                </table>
+            </div>
+
+            <div class="total-box">
+                <strong>Grand Total:</strong>
+                <span id="totalAmount">₹0.00</span>
+            </div>
+
+                <button class="generate-btn" id="goCustomerBtn">
+                 <i class="fas fa-file-invoice"></i> Generate Invoice
+                </button>
+        </section>
+    </div>
+
+    <footer>© 2025 Invoice Generator | All Rights Reserved</footer>
+
+    <script src="./B-Bike.js"></script>
+
+    
+
+</body>
+</html>

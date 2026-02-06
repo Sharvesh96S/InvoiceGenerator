@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Car-invoice</title>
+    <link rel="stylesheet" href="./C-Car.css">
+    <link rel="icon" href="../img/Page1Car.png">
+</head>
+<body>
+     <!-- Nav Bar -->
+  <nav>
+    <div class="logo">
+      <img src="../img/Logo.png" alt="">
+    </div>
+  </nav>
+
+  <div class="container">
+
+    <!-- STEP 1: SELECT BRAND -->
+    <section id="brandSection">
+      <h1><i class="fas fa-car"></i> Select Car Company</h1>
+      <p class="subtitle">Choose the brand you want to generate invoice for</p>
+
+      <div class="selection-cards">
+        <div class="card" onclick="selectBrand('Maruti Suzuki')">
+          <img src="../img/Maruti-Suzuki-Logo.png" alt="Maruti">
+          <h2>Maruti Suzuki</h2>
+        </div>
+
+        <div class="card" onclick="selectBrand('Hyundai')">
+          <img src="../img/Hyundai-Logo.png" alt="Hyundai">
+          <h2>Hyundai</h2>
+        </div>
+
+        <div class="card" onclick="selectBrand('Tata')">
+          <img src="../img/Tata-Logo.png" alt="Tata">
+          <h2>Tata</h2>
+        </div>
+
+        <div class="card" onclick="selectBrand('Kia')">
+          <img src="../img/KIA-Logo.png" alt="Kia">
+          <h2>Kia</h2>
+        </div>
+
+        <div class="card" onclick="selectBrand('Toyota')">
+          <img src="../img/Toyota-Logo.png" alt="Toyota">
+          <h2>Toyota</h2>
+        </div>
+
+        <div class="card" onclick="selectBrand('Mahindra')">
+          <img src="../img/mahindra-logo-hd.webp" alt="Mahindra">
+          <h2>Mahindra</h2>
+        </div>
+      </div>
+
+      <button onclick="goToItems()" class="continue-btn">Continue</button>
+    </section>
+
+    <!-- STEP 2: ITEMS SECTION -->
+    <section id="itemsSection" style="display:none;">
+      <h1 id="selectedBrandTitle"><i class="fas fa-tag"></i> Brand: </h1>
+      <p class="subtitle">Search and add car accessories</p>
+
+      <!-- SEARCH -->
+      <div class="search-box">
+        <input type="text" id="searchItem" placeholder="Search Item (Brake Pad, Oil Filter...)">
+        <div id="suggestions"></div>
+      </div>
+
+      <!-- USER QTY INPUT -->
+      <div class="item-box" id="itemFormBox" style="display:none;">
+        <input type="text" id="selectedItemName" readonly>
+        <input type="number" id="selectedItemPrice" readonly>
+        <input type="number" id="selectedItemQty" placeholder="Enter Qty" min="1" onkeydown="qtyEnter(event)">
+        <button class="add-btn" onclick="addSelectedItem()">
+          <i class="fas fa-plus"></i> Add
+        </button>
+      </div>
+
+      <!-- TABLE -->
+      <div class="table-box">
+        <table>
+          <thead>
+            <tr>
+              <th>S.No</th>
+              <th>Item Name</th>
+              <th>Price</th>
+              <th>Qty</th>
+              <th>Total</th>
+              <th>Remove</th>
+            </tr>
+          </thead>
+          <tbody id="tableBody"></tbody>
+        </table>
+      </div>
+
+      <div class="total-box">
+        <strong>Grand Total:</strong>
+        <span id="totalAmount">₹0.00</span>
+      </div>
+
+    <button class="generate-btn" id="goCustomerBtn">
+      <i class="fas fa-file-invoice"></i> Generate Invoice
+    </button>
+    </section>
+
+  </div>
+
+  <footer>© 2025 Invoice Generator | All Rights Reserved</footer>
+
+  <script src="./C-Car.js"></script>
+</body>
+</html>

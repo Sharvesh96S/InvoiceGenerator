@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Customer Details</title>
+
+    <link rel="stylesheet" href="./Customer.css">
+    <link rel="icon" href="../img/Profile2.png">
+    <!-- <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"> -->
+</head>
+
+<body style="background: url(../img/Background_Blue.png);">
+
+    <nav>
+        <div class="logo">
+            <i class="fas fa-file-invoice"></i> Invoice Generator
+        </div>
+    </nav>
+
+    <div class="container">
+        <h1>Customer Details</h1>
+        <p class="subtitle">Please fill the information to generate invoice</p>
+
+        <div class="form-box">
+            
+            <label for="custName">Customer Name</label>
+            <input type="text" id="custName" placeholder="Enter Name Eg.(Vijay Kumar)">
+
+            <label for="custPhone">Phone Number</label>
+            <input type="text" id="custPhone" placeholder="10-digit Number">
+
+            <label for="custVehicle">Vehicle Number</label>
+            <input type="text" id="custVehicle" placeholder="TN 01 CM 2026">
+
+            <label for="custModel">Vehicle Model</label>
+            <input type="text" id="custModel" placeholder="e.g. Swift / Splendor">
+
+            <label>Date</label>
+            <input type="text" id="custDate" readonly>
+
+            <button class="next-btn" onclick="goToInvoice()">
+                <i class="fas fa-file-invoice"></i> Generate Invoice
+            </button>
+        </div>
+    </div>
+
+    <script src="./Customer.js"></script>
+
+</body>
+</html>

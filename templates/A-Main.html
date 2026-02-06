@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+
+    <title>Invoice Generator</title>
+    <link rel="stylesheet" href="A-Main.css">
+    <link rel="icon" href="../img/bg-logo-title.png">
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- <script src="https://sites.super.myninja.ai/_assets/ninja-daytona-script.js"></script> -->
+
+</head>
+<body style="background: url(../img/Background_Blue.png);">
+
+    <nav>
+        <div class="Logo">
+            <img src="../img/Logo.png" alt="Logo">
+        </div>
+    </nav>
+
+    <div class="container">
+        <h1>Invoice Generator</h1>
+        <p>Choose your vehicle type to generate service invoice</p>
+
+        <div class="selection-card">
+            <div class="card" onclick="selectType('bike')">
+                <img src="../img/Super_bike-removebg-preview.png" alt="BikeCard">
+                <h2><i class="fas fa-motorcycle"></i> BIKE</h2>
+            </div>
+
+            <div class="card" onclick="selectType('car')">
+                <img src="../img/Page1Car.png" alt="Car">
+                <h2><i class="fas fa-car"></i> CAR</h2>
+            </div>
+        </div>
+
+        <button class="Continue-btn" id="Continuebtn" onclick="goNext()" disabled>
+            <i class="fas fa-arrow-right"></i> Continue
+        </button>
+
+    </div>
+
+    <footer>© 2025 Vehicle Invoice Generator | All Rights Reserved</footer>
+    <script src="A-Main.js"></script>
+</body>
+</html>
